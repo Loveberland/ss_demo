@@ -13,7 +13,10 @@ RUN apt-get update \
 COPY php.lab.ini /usr/local/etc/php/conf.d/zz-lab.ini
 
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+# Strip any CR added by a Windows checkout, then make it executable. Without this
+# a CRLF script fails inside the container with "/bin/sh^M: bad interpreter".
+RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh \
+	&& chmod +x /usr/local/bin/docker-entrypoint.sh
 
 ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["apache2-foreground"]

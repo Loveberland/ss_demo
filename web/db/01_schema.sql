@@ -69,7 +69,6 @@ CREATE TABLE qrcodes (
 	node_id   INT NOT NULL REFERENCES nodes(id),
 	label     TEXT
 );
-
 CREATE TABLE reviews (
 	id         SERIAL PRIMARY KEY,
 	store_id   INT NOT NULL REFERENCES stores(id),

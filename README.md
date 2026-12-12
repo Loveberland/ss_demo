@@ -38,6 +38,24 @@ Then open:
 The database seeds itself on first boot: 2 floors, 12 stores, 34 map nodes with
 paths, 10 QR codes, a few reviews, and 5 staff accounts.
 
+### On Windows
+
+The same command works. You need Docker Desktop (with the WSL 2 backend), then
+from the repo folder in PowerShell or Command Prompt:
+
+```powershell
+docker compose up -d --build
+```
+
+Open http://localhost:8080. The repo ships a `.gitattributes` that forces LF line
+endings, and the image strips any stray carriage returns at build time, so the
+entrypoint runs whether you cloned on Windows, macOS, or Linux.
+
+For the `VULN_GUIDE.md` examples, Windows 10 and 11 include `curl.exe`. Quoting
+differs from a Unix shell: in PowerShell wrap payloads in single quotes, for
+example `--data-urlencode 'username=admin'' -- '`. The browser steps in the guide
+work unchanged.
+
 ### Reset to a clean state
 
 ```sh
