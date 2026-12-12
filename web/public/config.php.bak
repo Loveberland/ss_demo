@@ -1,0 +1,10 @@
+<?php
+// Backup copy kept during the migration to Docker. Remove before go-live.
+define('DB_HOST', 'db');
+define('DB_PORT', '5432');
+define('DB_USER', 'mallapp');
+define('DB_PASS', 'mallapp_pw');
+define('DB_NAME', 'malldb');
+
+define('APP_SECRET', 'r0b1ns0n-l4tkr4b4ng-2024');
+define('MAP_TILE_BASE', 'http://tiles.internal/robinson');
