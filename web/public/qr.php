@@ -22,14 +22,14 @@ $pos = $_SESSION['pos_label'] ?? null;
 
 page_header('Scan QR');
 ?>
-<h1>Scan a QR Code</h1>
-<p class="sub">Each pillar and entrance has a QR sticker. Scan one to drop your "You Are Here" pin, then start navigating.</p>
+<h1>Scan a QR code</h1>
+<p class="lede">Each pillar and entrance has a QR sticker. Scan one to drop your "You are here" pin, then start navigating.</p>
 
 <?php if ($msg): ?><div class="notice"><?= e($msg) ?></div><?php endif; ?>
 
 <div class="panel">
 	<h2>Enter code</h2>
-	<form method="get" action="/qr.php" style="display:flex;gap:10px;max-width:420px">
+	<form method="get" action="/qr.php" class="searchbar">
 		<input type="text" name="code" placeholder="e.g. QR-G02" value="">
 		<button class="btn" type="submit">Set position</button>
 	</form>
@@ -37,20 +37,18 @@ page_header('Scan QR');
 
 <div class="panel">
 	<h2>Or pick a nearby sticker</h2>
-	<div class="board">
-		<?php foreach ($allCodes as $c): ?>
-			<a class="store" href="/qr.php?code=<?= urlencode($c['code']) ?>">
-				<h3><?= e($c['code']) ?></h3>
-				<div class="meta"><?= e($c['label']) ?></div>
-			</a>
-		<?php endforeach; ?>
-	</div>
+	<?php foreach ($allCodes as $c): ?>
+		<a class="shop" href="/qr.php?code=<?= urlencode($c['code']) ?>">
+			<span class="shop-name"><?= e($c['code']) ?></span>
+			<span class="shop-right"><?= e($c['label']) ?></span>
+		</a>
+	<?php endforeach; ?>
 </div>
 
 <?php if ($pos): ?>
 	<div class="panel">
-		<p>Current position: <strong><?= e($pos) ?></strong></p>
-		<a class="btn amber" href="/navigate.php">Navigate from here</a>
+		<p style="margin-top:0">Current position: <strong><?= e($pos) ?></strong></p>
+		<a class="btn" href="/navigate.php">Navigate from here</a>
 	</div>
 <?php endif; ?>
 <?php

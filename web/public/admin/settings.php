@@ -15,8 +15,8 @@ $preview = render_banner($banner, ['mall_name' => $mall]);
 
 page_header('Admin · Signage');
 ?>
-<h1>Home Signage</h1>
-<p class="sub">The banner supports placeholders like <code>{{ mall_name }}</code>.</p>
+<h1>Home signage</h1>
+<p class="lede">The banner supports placeholders like <code>{{ mall_name }}</code>.</p>
 <?php if ($msg): ?><div class="notice"><?= e($msg) ?></div><?php endif; ?>
 
 <form class="panel" method="post" style="max-width:640px">

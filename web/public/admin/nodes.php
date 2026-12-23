@@ -30,25 +30,25 @@ page_header('Admin · Map');
 
 <div class="panel">
 	<h2>Add node</h2>
-	<form method="post" style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end">
+	<form method="post" class="field-grid cols-5 end">
 		<input type="hidden" name="kind_of" value="node">
 		<div><label>Floor</label><select name="floor_id"><?php foreach ($floors as $f): ?><option value="<?= $f['id'] ?>"><?= e($f['name']) ?></option><?php endforeach; ?></select></div>
 		<div><label>Label</label><input type="text" name="label" required></div>
 		<div><label>Kind</label><select name="kind"><?php foreach (['walk','entrance','elevator','stairs','escalator'] as $k): ?><option><?= $k ?></option><?php endforeach; ?></select></div>
 		<div><label>X</label><input type="number" name="x" value="500"></div>
 		<div><label>Y</label><input type="number" name="y" value="320"></div>
-		<div style="grid-column:1/-1"><button class="btn" type="submit">Add node</button></div>
+		<div class="span-all"><button class="btn" type="submit">Add node</button></div>
 	</form>
 </div>
 
 <div class="panel">
 	<h2>Add path (edge)</h2>
-	<form method="post" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end">
+	<form method="post" class="field-grid cols-3 end">
 		<input type="hidden" name="kind_of" value="edge">
 		<div><label>From</label><select name="a_node"><?php foreach ($nodes as $n): ?><option value="<?= $n['id'] ?>">[<?= e($n['fc']) ?>] <?= e($n['label']) ?></option><?php endforeach; ?></select></div>
 		<div><label>To</label><select name="b_node"><?php foreach ($nodes as $n): ?><option value="<?= $n['id'] ?>">[<?= e($n['fc']) ?>] <?= e($n['label']) ?></option><?php endforeach; ?></select></div>
 		<div><label>Weight (m)</label><input type="number" name="weight" value="15"></div>
-		<div style="grid-column:1/-1"><button class="btn" type="submit">Add path</button></div>
+		<div class="span-all"><button class="btn" type="submit">Add path</button></div>
 	</form>
 </div>
 

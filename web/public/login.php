@@ -22,17 +22,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 page_header('Staff sign in');
 ?>
-<h1>Staff Sign In</h1>
-<p class="sub">Admin and mall-operations access only.</p>
+<h1>Staff sign in</h1>
+<p class="lede">Admin and mall-operations access only.</p>
 
 <?php if ($err): ?><div class="error"><?= e($err) ?></div><?php endif; ?>
 
-<form class="panel" method="post" action="/login.php" style="max-width:420px">
+<form class="panel" method="post" action="/login.php" style="max-width:400px">
 	<label for="username">Username</label>
 	<input id="username" type="text" name="username" autofocus>
 	<label for="password">Password</label>
 	<input id="password" type="password" name="password">
-	<p style="margin-top:14px"><button class="btn" type="submit">Sign in</button></p>
+	<div class="actions"><button class="btn" type="submit">Sign in</button></div>
 </form>
 <?php
 page_footer();

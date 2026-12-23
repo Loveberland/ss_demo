@@ -17,8 +17,8 @@ if ($payload !== '') {
 
 page_header('Admin · QR Generator');
 ?>
-<h1>QR Generator</h1>
-<p class="sub">Paste the location URL a sticker should point to, then print the rendered image.</p>
+<h1>QR generator</h1>
+<p class="lede">Paste the location URL a sticker should point to, then print the rendered image.</p>
 
 <form class="panel" method="post">
 	<label>QR payload (location URL)</label>
