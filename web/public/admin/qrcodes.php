@@ -29,7 +29,7 @@ page_header('Admin · QR Codes');
 
 <div class="panel">
 	<h2><?= $edit ? 'Edit QR code' : 'Add QR code' ?></h2>
-	<form method="post" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end">
+	<form method="post" class="field-grid cols-3 end">
 		<?php if ($edit): ?><input type="hidden" name="id" value="<?= (int)$edit['id'] ?>"><?php endif; ?>
 		<div><label>Code</label><input type="text" name="code" value="<?= e($edit['code'] ?? '') ?>" required></div>
 		<div><label>Node</label><select name="node_id"><?php foreach ($nodes as $n): ?><option value="<?= $n['id'] ?>" <?= ($edit['node_id']??0)==$n['id']?'selected':'' ?>>[<?= e($n['fc']) ?>] <?= e($n['label']) ?></option><?php endforeach; ?></select></div>

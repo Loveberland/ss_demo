@@ -25,29 +25,40 @@ page_header('Directory');
 ?>
 <div class="notice"><?= $banner ?></div>
 
-<h1>Store Directory</h1>
-<p class="sub">Browse every shop and service by floor, or search by name and category.</p>
+<h1>Store directory</h1>
+<p class="lede">Browse every shop and service by floor, or search by name and category.</p>
 
-<div class="floor-tabs">
+<div class="floors">
 	<?php foreach ($floors as $f): ?>
-		<a class="floor-tab <?= $f['code'] === $code ? 'active' : '' ?>" href="/index.php?floor=<?= e($f['code']) ?>">
-			<span class="lv"><?= e($f['code']) ?></span>
-			<span><strong><?= e($f['name']) ?></strong><small><?= count(db_all("SELECT id FROM stores WHERE floor_id=" . (int)$f['id'])) ?> shops</small></span>
+		<a class="floor <?= $f['code'] === $code ? 'is-active' : '' ?>" href="/index.php?floor=<?= e($f['code']) ?>">
+			<span class="mark"><?= e($f['code']) ?></span>
+			<span class="name"><?= e($f['name']) ?><small><?= count(db_all("SELECT id FROM stores WHERE floor_id=" . (int)$f['id'])) ?> shops</small></span>
 		</a>
 	<?php endforeach; ?>
 </div>
 
-<div class="board">
-	<?php foreach ($stores as $s): ?>
-		<a class="store" style="--zone: <?= e($s['zone_color'] ?: '#006d77') ?>" href="/store.php?id=<?= (int)$s['id'] ?>">
-			<h3><?= e($s['name']) ?></h3>
-			<div class="meta">
-				<span class="chip"><?= e($s['cat_name']) ?></span>
-				<span class="chip <?= e($s['status']) ?>"><?= e($s['status']) ?></span>
-			</div>
-			<div class="meta"><?= e($s['zone_name']) ?> · <?= e($s['open_time']) ?>–<?= e($s['close_time']) ?></div>
+<?php $zone = null; foreach ($stores as $s): ?>
+	<?php if ($s['zone_name'] !== $zone): $zone = $s['zone_name']; ?>
+		<?php if ($zone !== $stores[0]['zone_name']): ?></div><?php endif; ?>
+		<div class="zone-head">
+			<span class="swatch" style="--zone: <?= e($s['zone_color'] ?: '#73787f') ?>"></span>
+			<span class="zone-name"><?= e($s['zone_name']) ?></span>
+		</div>
+		<div class="zone-group">
+	<?php endif; ?>
+		<a class="shop" href="/store.php?id=<?= (int)$s['id'] ?>">
+			<span>
+				<span class="shop-name"><?= e($s['name']) ?></span><br>
+				<span class="shop-cat"><?= e($s['cat_name']) ?></span>
+			</span>
+			<span class="shop-right">
+				<?= e($s['open_time']) ?>–<?= e($s['close_time']) ?>
+				<?php if ($s['status'] !== 'open'): ?>
+					<span class="status status--<?= e($s['status']) ?>"> · <?= e($s['status']) ?></span>
+				<?php endif; ?>
+			</span>
 		</a>
-	<?php endforeach; ?>
-</div>
+<?php endforeach; ?>
+<?php if ($stores): ?></div><?php endif; ?>
 <?php
 page_footer();

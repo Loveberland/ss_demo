@@ -1,4 +1,4 @@
-# Robinson Lifestyle Lat Krabang - indoor navigation demo (intentionally vulnerable lab).
+# CS Mall - indoor navigation demo (intentionally vulnerable lab).
 # Three services: Apache+PHP app, PostgreSQL, and the DB is seeded on first boot.
 services:
   db:

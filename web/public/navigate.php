@@ -22,11 +22,11 @@ if ($start && $dest) {
 
 page_header('Navigate');
 ?>
-<h1>Get Directions</h1>
-<p class="sub">Scan a QR code to set your start automatically, or choose both points below.</p>
+<h1>Get directions</h1>
+<p class="lede">Scan a QR code to set your start automatically, or choose both points below.</p>
 
 <form class="panel" method="get" action="/navigate.php">
-	<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+	<div class="field-grid cols-2">
 		<div>
 			<label for="start">From</label>
 			<select id="start" name="start">
@@ -50,7 +50,7 @@ page_header('Navigate');
 			</select>
 		</div>
 	</div>
-	<p style="margin-top:14px"><button class="btn amber" type="submit">Calculate route</button></p>
+	<div class="actions"><button class="btn" type="submit">Calculate route</button></div>
 </form>
 
 <?php if ($err): ?><div class="error"><?= e($err) ?></div><?php endif; ?>
@@ -58,7 +58,7 @@ page_header('Navigate');
 <?php if ($route): ?>
 	<div class="panel">
 		<h2>Route</h2>
-		<p>Total walking distance: <span class="distance"><?= (int)$route['distance'] ?> m</span></p>
+		<p>Total walking distance <span class="distance"><?= (int)$route['distance'] ?> m</span></p>
 		<ol class="steps">
 			<?php foreach ($steps as $st): ?><li><?= e($st) ?></li><?php endforeach; ?>
 		</ol>
@@ -78,7 +78,7 @@ page_header('Navigate');
 	?>
 		<div class="panel">
 			<h3><?= e($floor['name']) ?></h3>
-			<div class="mapframe">
+			<div class="map-wrap">
 				<svg viewBox="0 0 1000 640" role="img">
 					<?php foreach ($fedges as $ed): $a=$byId[$ed['a_node']]; $b=$byId[$ed['b_node']]; ?>
 						<line class="edge-line" x1="<?= $a['x'] ?>" y1="<?= $a['y'] ?>" x2="<?= $b['x'] ?>" y2="<?= $b['y'] ?>"/>
@@ -97,7 +97,7 @@ page_header('Navigate');
 						$cls = $on ? 'here' : ($conn ? 'conn' : '');
 					?>
 						<circle class="node-dot <?= $cls ?>" cx="<?= $n['x'] ?>" cy="<?= $n['y'] ?>" r="<?= $on?10:6 ?>"/>
-						<?php if ($on): ?><text class="node-label" x="<?= $n['x']+10 ?>" y="<?= $n['y']-8 ?>"><?= e($n['label']) ?></text><?php endif; ?>
+						<?php if ($on): ?><text class="node-label named" x="<?= $n['x']+12 ?>" y="<?= $n['y']-10 ?>"><?= e($n['label']) ?></text><?php endif; ?>
 					<?php endforeach; ?>
 				</svg>
 			</div>

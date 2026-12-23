@@ -24,19 +24,19 @@ foreach ($facs as $f) { $facByNode[$f['node_id']][] = $f; }
 
 page_header('Map · ' . $floor['name']);
 ?>
-<h1>Floor Map</h1>
-<p class="sub">Tap a floor to switch levels. Amber points are lifts, stairs and escalators.</p>
+<h1>Floor map</h1>
+<p class="lede">Tap a floor to switch levels. Dark points are lifts, stairs and escalators.</p>
 
-<div class="floor-tabs">
+<div class="floors">
 	<?php foreach ($floors as $f): ?>
-		<a class="floor-tab <?= $f['code'] === $code ? 'active' : '' ?>" href="/map.php?floor=<?= e($f['code']) ?>">
-			<span class="lv"><?= e($f['code']) ?></span>
-			<span><strong><?= e($f['name']) ?></strong></span>
+		<a class="floor <?= $f['code'] === $code ? 'is-active' : '' ?>" href="/map.php?floor=<?= e($f['code']) ?>">
+			<span class="mark"><?= e($f['code']) ?></span>
+			<span class="name"><?= e($f['name']) ?></span>
 		</a>
 	<?php endforeach; ?>
 </div>
 
-<div class="mapframe">
+<div class="map-wrap">
 	<svg viewBox="0 0 1000 640" role="img" aria-label="Map of <?= e($floor['name']) ?>">
 		<?php foreach ($edges as $ed):
 			$a = $byId[$ed['a_node']]; $b = $byId[$ed['b_node']]; ?>
@@ -50,10 +50,11 @@ page_header('Map · ' . $floor['name']);
 			$labels = [];
 			foreach (($storeByNode[$n['id']] ?? []) as $s) { $labels[] = $s['name']; }
 			foreach (($facByNode[$n['id']] ?? []) as $f) { $labels[] = $f['name']; }
+			$named = $labels || $here || $conn;
 			if (!$labels) { $labels[] = $n['label']; }
 		?>
 			<circle class="node-dot <?= $cls ?>" cx="<?= $n['x'] ?>" cy="<?= $n['y'] ?>" r="<?= $here ? 12 : ($conn ? 9 : 6) ?>"/>
-			<text class="node-label" x="<?= $n['x'] + 10 ?>" y="<?= $n['y'] - 8 ?>"><?= e(implode(' / ', $labels)) ?></text>
+			<text class="node-label <?= $named ? 'named' : '' ?>" x="<?= $n['x'] + 12 ?>" y="<?= $n['y'] - 10 ?>"><?= e(implode(' / ', $labels)) ?></text>
 		<?php endforeach; ?>
 	</svg>
 </div>

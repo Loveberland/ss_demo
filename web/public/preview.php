@@ -6,9 +6,9 @@ $url = $_GET['url'] ?? '';
 
 page_header('Website preview');
 ?>
-<h1>Website Preview</h1>
+<h1>Website preview</h1>
 <?php if ($url): ?>
-	<p class="sub">Showing content from <strong><?= e($url) ?></strong></p>
+	<p class="lede">Showing content from <strong><?= e($url) ?></strong></p>
 	<?php
 	$body = @file_get_contents($url);
 	if ($body === false) {

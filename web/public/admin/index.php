@@ -12,16 +12,14 @@ $counts = [
 
 page_header('Admin');
 ?>
-<h1>Admin Console</h1>
-<p class="sub">Signed in as <strong><?= e($u['username']) ?></strong> — role <?= e($u['role']) ?>.</p>
+<h1>Admin console</h1>
+<p class="lede">Signed in as <strong><?= e($u['username']) ?></strong> — role <?= e($u['role']) ?>.</p>
 
-<div class="board">
-	<a class="store" href="/admin/stores.php"><h3>Stores</h3><div class="meta"><?= (int)$counts['stores'] ?> records · add, edit, delete</div></a>
-	<a class="store" href="/admin/nodes.php"><h3>Map &amp; Nodes</h3><div class="meta"><?= (int)$counts['nodes'] ?> nodes · paths &amp; connectors</div></a>
-	<a class="store" href="/admin/qrcodes.php"><h3>QR Codes</h3><div class="meta"><?= (int)$counts['qrcodes'] ?> stickers · bind to nodes</div></a>
-	<a class="store" href="/admin/qrtools.php"><h3>QR Generator</h3><div class="meta">Render printable QR images</div></a>
-	<a class="store" href="/admin/settings.php"><h3>Signage</h3><div class="meta">Home banner &amp; mall name</div></a>
-	<a class="store" href="/admin/accounts.php"><h3>Accounts</h3><div class="meta"><?= (int)$counts['admins'] ?> staff accounts</div></a>
-</div>
+<a class="shop" href="/admin/stores.php"><span class="shop-name">Stores</span><span class="shop-right"><?= (int)$counts['stores'] ?> records · add, edit, delete</span></a>
+<a class="shop" href="/admin/nodes.php"><span class="shop-name">Map &amp; nodes</span><span class="shop-right"><?= (int)$counts['nodes'] ?> nodes · paths &amp; connectors</span></a>
+<a class="shop" href="/admin/qrcodes.php"><span class="shop-name">QR codes</span><span class="shop-right"><?= (int)$counts['qrcodes'] ?> stickers · bind to nodes</span></a>
+<a class="shop" href="/admin/qrtools.php"><span class="shop-name">QR generator</span><span class="shop-right">Render printable QR images</span></a>
+<a class="shop" href="/admin/settings.php"><span class="shop-name">Signage</span><span class="shop-right">Home banner &amp; mall name</span></a>
+<a class="shop" href="/admin/accounts.php"><span class="shop-name">Accounts</span><span class="shop-right"><?= (int)$counts['admins'] ?> staff accounts</span></a>
 <?php
 page_footer();

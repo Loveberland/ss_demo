@@ -63,7 +63,7 @@ page_header('Admin · Stores');
 	<form method="post" action="/admin/stores.php" enctype="multipart/form-data">
 		<?php if ($edit): ?><input type="hidden" name="id" value="<?= (int)$edit['id'] ?>"><?php endif; ?>
 		<input type="hidden" name="logo_path" value="<?= e($edit['logo_path'] ?? '') ?>">
-		<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+		<div class="field-grid cols-2">
 			<div><label>Name</label><input type="text" name="name" value="<?= e($edit['name'] ?? '') ?>" required></div>
 			<div><label>Phone</label><input type="text" name="phone" value="<?= e($edit['phone'] ?? '') ?>"></div>
 			<div><label>Category</label><select name="category_id"><?php foreach ($cats as $c): ?><option value="<?= $c['id'] ?>" <?= ($edit['category_id']??0)==$c['id']?'selected':'' ?>><?= e($c['name']) ?></option><?php endforeach; ?></select></div>
@@ -79,8 +79,8 @@ page_header('Admin · Stores');
 		<textarea name="description" rows="2"><?= e($edit['description'] ?? '') ?></textarea>
 		<label>Logo image</label>
 		<input type="file" name="logo">
-		<p style="margin-top:12px"><button class="btn" type="submit"><?= $edit ? 'Save changes' : 'Add store' ?></button>
-		<?php if ($edit): ?> <a class="btn ghost" href="/admin/stores.php">Cancel</a><?php endif; ?></p>
+		<div class="actions"><button class="btn" type="submit"><?= $edit ? 'Save changes' : 'Add store' ?></button>
+		<?php if ($edit): ?><a class="btn ghost" href="/admin/stores.php">Cancel</a><?php endif; ?></div>
 	</form>
 </div>
 

@@ -40,7 +40,7 @@ page_header('Admin · Accounts');
 
 <div class="panel">
 	<h2><?= $edit ? ('Edit: ' . e($edit['username'])) : 'Create account' ?></h2>
-	<form method="post" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+	<form method="post" class="field-grid cols-2">
 		<?php if ($edit): ?><input type="hidden" name="id" value="<?= (int)$edit['id'] ?>"><?php endif; ?>
 		<?php if (!$edit): ?>
 			<div><label>Username</label><input type="text" name="username" required></div>
@@ -49,8 +49,8 @@ page_header('Admin · Accounts');
 		<div><label>Password <?= $edit ? '(leave blank to keep)' : '' ?></label><input type="text" name="password"></div>
 		<div><label>Role</label><select name="role"><?php foreach ($roles as $r): ?><option <?= ($edit['role'] ?? 'editor')===$r?'selected':'' ?>><?= $r ?></option><?php endforeach; ?></select></div>
 		<div><label>Status</label><select name="status"><?php foreach (['active','suspended'] as $s): ?><option <?= ($edit['status'] ?? 'active')===$s?'selected':'' ?>><?= $s ?></option><?php endforeach; ?></select></div>
-		<div style="grid-column:1/-1"><button class="btn" type="submit"><?= $edit ? 'Save changes' : 'Create' ?></button>
-		<?php if ($edit): ?> <a class="btn ghost" href="/admin/accounts.php">Cancel</a><?php endif; ?></div>
+		<div class="span-all actions"><button class="btn" type="submit"><?= $edit ? 'Save changes' : 'Create' ?></button>
+		<?php if ($edit): ?><a class="btn ghost" href="/admin/accounts.php">Cancel</a><?php endif; ?></div>
 	</form>
 </div>
 
