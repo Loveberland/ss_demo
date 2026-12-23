@@ -3,7 +3,7 @@ require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/auth.php';
 
 function page_header($title = '') {
-	$mall = setting('mall_name', 'Robinson Lifestyle Lat Krabang');
+	$mall = setting('mall_name', 'CS Mall');
 	$u = current_user();
 	$full = $title ? ($title . ' · ' . $mall) : $mall;
 	$self = $_SERVER['PHP_SELF'] ?? '';
@@ -26,8 +26,8 @@ function page_header($title = '') {
 <body>
 <header class="site-header">
 	<a class="wordmark" href="/index.php">
-		<b>Robinson</b>
-		<span>Lat Krabang · Wayfinding</span>
+		<b><?= e($mall) ?></b>
+		<span>Indoor wayfinding</span>
 	</a>
 	<nav class="nav">
 		<?php foreach ($nav as $file => $label): ?>
@@ -46,10 +46,11 @@ function page_header($title = '') {
 }
 
 function page_footer() {
+	$mall = setting('mall_name', 'CS Mall');
 	?>
 </main>
 <footer class="site-footer">
-	<span>Robinson Lifestyle Lat Krabang</span>
+	<span><?= e($mall) ?></span>
 	<span>Open daily 10:00–22:00</span>
 </footer>
 </body>

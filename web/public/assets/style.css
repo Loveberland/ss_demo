@@ -1,4 +1,4 @@
-/* Robinson Lifestyle Lat Krabang — indoor wayfinding.
+/* CS Mall — indoor wayfinding.
    Minimal black-on-white signage. One accent (red) marks a place on the map:
    your position and your route. Zone colours come from the data, as swatches. */
 
@@ -131,6 +131,7 @@ h3 { font-size: 15.5px; font-weight: 600; margin: 0 0 6px; }
 
 /* ---------- forms ---------- */
 label { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); margin: 0 0 5px; }
+input + label, select + label, textarea + label, .field-grid + label { margin-top: 14px; }
 input[type=text], input[type=password], input[type=search], input[type=number],
 select, textarea {
 	width: 100%;

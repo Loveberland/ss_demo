@@ -1,4 +1,4 @@
--- Schema for the Robinson Lifestyle Lat Krabang indoor-navigation demo.
+-- Schema for the CS Mall indoor-navigation demo.
 
 CREATE TABLE floors (
 	id          SERIAL PRIMARY KEY,

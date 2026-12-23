@@ -1,4 +1,4 @@
-# Robinson Lifestyle Lat Krabang — Indoor Wayfinding (vulnerable demo)
+# CS Mall — Indoor Wayfinding (vulnerable demo)
 
 A small indoor mall-navigation web app built from the course requirement
 (`requiremend.pdf`, `UseCaseDiagram.jpeg`). Visitors search for shops, browse

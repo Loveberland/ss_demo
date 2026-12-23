@@ -132,7 +132,7 @@ INSERT INTO admins (id, username, password, full_name, role, status) VALUES
 	(5, 'suspended1', '098f6bcd4621d373cade4e832627b4f6', 'Former Staff',    'editor',     'suspended');
 
 INSERT INTO settings (skey, svalue) VALUES
-	('mall_name',   'Robinson Lifestyle Lat Krabang'),
+	('mall_name',   'CS Mall'),
 	('home_banner', 'Welcome to {{ mall_name }} — open daily 10:00 to 22:00.'),
 	('map_tile_base','http://tiles.internal/robinson');
 
